@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import './App.css';
+import toast, { Toaster } from 'react-hot-toast';
 
 type RequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
@@ -92,6 +93,8 @@ const App: React.FC = () => {
     setIsProcessing(true);
     await handleApproveAll(approvedIds, 'PENDING');
     setIsProcessing(false);
+
+    toast.success('All requests processed successfully!');
   };
 
   const fakeAPICall = async (id: number, status: RequestStatus): Promise<{ id: number; status: string }> => {
@@ -255,6 +258,8 @@ const App: React.FC = () => {
                 .map(r => r.id);
               await handleApproveAll(pendingIds, 'APPROVED');
               setIsProcessing(false);
+
+              toast.success('All requests processed successfully!');
             }}
             disabled={isProcessing || stats.pending === 0}
             className="btn btn-primary"
@@ -382,6 +387,19 @@ const App: React.FC = () => {
           ▶
         </button>
       </div>
+
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: '#020617',
+            color: '#e5e7eb',
+            border: '1px solid rgba(255,255,255,0.1)',
+          },
+          duration: 3000,
+        }}
+      />
+
     </div >
   );
 };
